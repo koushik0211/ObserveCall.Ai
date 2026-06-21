@@ -1,0 +1,202 @@
+/* ============================================
+   ObserveCall.AI — Design System (index.css)
+   ============================================
+   
+   This file defines the CSS custom properties (variables) and base styles
+   that create a consistent, premium look across the entire application.
+   
+   COLOR SYSTEM:
+   - Dark theme with rich blues and subtle gradients
+   - Moment colors: red (escalation), green (empathy), orange (dead air), blue (monologue)
+   - Surface layers for depth: bg → surface → surface-hover
+   
+   TYPOGRAPHY:
+   - Inter font for a clean, professional feel
+   - Consistent sizing scale
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── CSS Custom Properties ── */
+:root {
+  /* Background layers */
+  --bg-primary: #050505;
+  --bg-secondary: #0F0F0F;
+  --surface: #141414;
+  --surface-hover: #1F1F1F;
+  --surface-active: #292929;
+
+  /* Text */
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --text-inverse: #000000;
+
+  /* Accent (Observe.AI Yellow) */
+  --accent-primary: #FACC15;
+  --accent-primary-hover: #FDE047;
+  --accent-glow: rgba(250, 204, 21, 0.15);
+
+  /* Moment colors */
+  --color-escalation: #ef4444;
+  --color-escalation-bg: rgba(239, 68, 68, 0.12);
+  --color-escalation-border: rgba(239, 68, 68, 0.4);
+
+  --color-empathy: #22c55e;
+  --color-empathy-bg: rgba(34, 197, 94, 0.12);
+  --color-empathy-border: rgba(34, 197, 94, 0.4);
+
+  --color-dead-air: #f59e0b;
+  --color-dead-air-bg: rgba(245, 158, 11, 0.12);
+  --color-dead-air-border: rgba(245, 158, 11, 0.4);
+
+  --color-monologue: #3b82f6;
+  --color-monologue-bg: rgba(59, 130, 246, 0.12);
+  --color-monologue-border: rgba(59, 130, 246, 0.4);
+
+  /* Sentiment arc colors */
+  --color-improved: #22c55e;
+  --color-declined: #ef4444;
+  --color-neutral: #9ca3af;
+
+  /* Borders */
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-color-hover: rgba(255, 255, 255, 0.15);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.2);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Font */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ── Scrollbar Styling ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color-hover);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ── Utility Classes ── */
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Animation Keyframes ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal) ease forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn var(--transition-normal) ease forwards;
+}
+
+/* ── Skeleton Loading ── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface) 25%,
+    var(--surface-hover) 50%,
+    var(--surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
